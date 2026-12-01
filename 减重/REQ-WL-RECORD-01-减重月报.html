@@ -260,8 +260,8 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/Monthly-Re
 <li><strong>元信息行</strong>：一行小字，统计起止日期与期次区间以竖线分隔，如 <code>2026年6月15日 – 7月12日 ｜ 第 1–4 周 · 28 天</code>。</li>
 <li><strong>本期概览卡</strong>：卡头 <code>本期概览</code>，右侧一行期次区间 <code>第 X–Y 周 · N 天</code>；体重变化折线图：按本期月报生成日期往前展示四周的体重记录，记录不满四周时用减重开始时记录的体重补上起点；折线图下方标记录体重的日期，不标周数；首尾描点标数字，读屏名「本期体重变化折线图」；四格指标 <code>{N}月变化</code> / <code>累计变化</code> / <code>BMI</code> / <code>腰围</code>（首格按该期起始月份显示，如 <code>6月变化</code>；变化量带正负号）；卡片底部文字按钮 <code>查看历史月报</code>（点击展开期数切换条，再点变 <code>收起</code>）。</li>
 <li><strong>期数切换条</strong>（默认收起）：横向一排 <code>第 N 期</code> 胶囊，当前期品牌色高亮；未生成的期次为浅灰样式并在胶囊尾部带 <code>未生成</code> 小字，点开是占位页（见 1.6）。</li>
-<li><strong><code>01 减重数据分析</code></strong>：正文按段落分行展示（demo 现行每期 2–3 段，当月数据与走势在前、次月安排收尾）。当月讲这一期体重变化、走势和本期原因，次月讲下一月要做的事、要留意的事，以及什么留给医生判断。写法见 <a class="xref" href="REQ-WL-DATA-02-%E5%87%8F%E9%87%8D%E6%9C%88%E6%8A%A5%E6%8F%90%E7%A4%BA%E8%AF%8D.html">REQ-WL-DATA-02</a> 减重月报提示词，不在这段里写饮食、运动的具体做法。</li>
-<li><strong><code>02 {下月}月的饮食与运动</code></strong>：小标题按该期起始月份的下一月取名（如 6 月期次为 <code>7月的饮食与运动</code>）；两个小标题 <code>饮食</code> / <code>运动</code>，各 3 条完整可执行动作、编号列出。每条写清场景、一个当场能做的动作、在家能照着做的分量或次数，以及做不动时怎么换；动作要承接数据分析里指出的本期原因。不写个体化的千卡、蛋白克数、减重速度等数字，这些由医生确认后给出；不写「还差 2 次」这类考核式说法。</li>
+<li><strong><code>01 减重数据分析</code></strong>：正文按段落分行展示（两段：当月数据与走势在前、次月安排收尾）。当月讲这一期体重变化、走势和本期原因，次月讲下一月要做的事、要留意的事，以及什么留给医生判断。写法见 <a class="xref" href="REQ-WL-DATA-02-%E5%87%8F%E9%87%8D%E6%9C%88%E6%8A%A5%E6%8F%90%E7%A4%BA%E8%AF%8D.html">REQ-WL-DATA-02</a> 减重月报提示词，不在这段里写饮食、运动的具体做法。</li>
+<li><strong><code>02 {下月}月的饮食与运动</code></strong>：小标题按该期起始月份的下一月取名（如 6 月期次为 <code>7月的饮食与运动</code>）；两个小标题 <code>饮食</code> / <code>运动</code>，各 1–3 条完整可执行动作、编号列出，有几条显示几条。每条一句话，写清一个当场能做的动作，不挂例外和兜底；动作要承接数据分析里指出的本期原因。不写个体化的千卡、蛋白克数、减重速度等数字，这些由医生确认后给出；不写「还差 2 次」这类考核式说法。</li>
 <li><strong>页脚</strong>：两行小字——测量口径 <code>体重为晨起空腹测量，腰围为肚脐水平呼气末测量，体成分来自 InBody。本页为健康管理服务记录，不构成诊疗建议。</code>；下方一个文字链 <code>补填{X}月状态</code>，点击重新打开快问快答（{X} 同样按 1.4 的填写口径计算）。</li>
 <li>顶栏「更多」：toast <code>月报暂不支持导出</code>。</li>
 </ol>
@@ -291,7 +291,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/Monthly-Re
 <li><input disabled="" type="checkbox"> 配图按该期起始月份切换；男版 / 女版素材到位后按用户档案性别取版（Demo 当前为单套）；滚动过图后顶栏变实底</li>
 <li><input disabled="" type="checkbox"> 顶栏「更多」提示 <code>月报暂不支持导出</code></li>
 <li><input disabled="" type="checkbox"> 无数据用户看到空状态（插画 + <code>还没有减重月报</code>），且吸底 <code>生成最新月报</code> 常驻可点</li>
-<li><input disabled="" type="checkbox"> 月报正文按 <a class="xref" href="REQ-WL-DATA-02-%E5%87%8F%E9%87%8D%E6%9C%88%E6%8A%A5%E6%8F%90%E7%A4%BA%E8%AF%8D.html">REQ-WL-DATA-02</a> 减重月报提示词生成；数据分析按段落分行展示（当月在前、次月收尾），饮食、运动各 3 条；逐句检查在该单验收</li>
+<li><input disabled="" type="checkbox"> 月报正文按 <a class="xref" href="REQ-WL-DATA-02-%E5%87%8F%E9%87%8D%E6%9C%88%E6%8A%A5%E6%8F%90%E7%A4%BA%E8%AF%8D.html">REQ-WL-DATA-02</a> 减重月报提示词生成；数据分析按段落分行展示（当月在前、次月收尾），饮食、运动各 1–3 条；逐句检查在该单验收</li>
 </ul>
 <h2 id="3-埋点-汇总见-req-wl-base-01-第-3-6-节">3. 埋点（汇总见 <code>REQ-WL-BASE-01</code> 第 3.6 节）</h2>
 <table>
