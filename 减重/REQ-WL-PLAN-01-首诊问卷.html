@@ -237,7 +237,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 </ul>
 <h3 id="1-4-答题与汇总">1.4 答题与汇总</h3>
 <ul>
-<li>单选点中即跳下一题，多选停顿后自动跳；选项题没选时 <code>下一题</code> 置灰并提示 <code>先选一项，再继续</code>。数字题（身高体重）和开放题不强制。</li>
+<li>单选、多选都一样：选完后要点 <code>下一题</code> 才进入下一题，不会自动跳转。选项题没选时 <code>下一题</code> 置灰并提示 <code>先选一项，再继续</code>。数字题（身高体重）和开放题不强制。</li>
 <li>可以返回已答过的题修改，改完继续往下答。</li>
 <li>提交前出汇总页 <code>确认你提交的内容</code>：逐题答案 + BMI 行（标 <code>自动计算</code>，不可改），没填显示 <code>未填写</code>，每行有 <code>修改</code>；单题修改后点 <code>保存并返回</code> 回汇总。</li>
 <li>页脚声明：<code>本页内容基于你填写的问卷生成，为初步评估建议，不构成诊断和处方。</code></li>
@@ -253,6 +253,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 <li><input disabled="" type="checkbox"> 老客进入先见 <code>确认你的信息</code>，字段来自健康档案；除 BMI 外可改</li>
 <li><input disabled="" type="checkbox"> 老客跳过性别、年龄、身高体重三题，从第 4 题开始；第 5 题里档案已有的疾病预先勾选并标 <code>档案</code></li>
 <li><input disabled="" type="checkbox"> 9 道题的题干、选项与单内一致；<code>以上都没有</code> 互斥、<code>其他</code> 可补充说明</li>
+<li><input disabled="" type="checkbox"> 单选、多选选完都不自动跳题，点 <code>下一题</code> 才进入下一题；选项题没选时 <code>下一题</code> 置灰并提示 <code>先选一项，再继续</code></li>
 <li><input disabled="" type="checkbox"> 男性跳过第 7 题、看不到多囊卵巢综合征选项；第 7 题带 <code>如有备孕计划，要提前 2 个月停药。</code> 小字；安全题选到风险项不中断问卷</li>
 <li><input disabled="" type="checkbox"> 汇总页每行可改、BMI 不可改；中转页无操作入口，必达报告页</li>
 <li><input disabled="" type="checkbox"> 亲友提交后建临时档案，中转页第二步为 <code>正在创建临时健康档案</code>，报告页带亲友标记</li>
