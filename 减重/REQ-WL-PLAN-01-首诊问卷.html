@@ -146,7 +146,7 @@ footer.pg{max-width:1320px;margin:0 auto;padding:0 24px 60px;color:var(--ink-3);
 <li class="lv3"><a href="#1-2-老客先确认档案">1.2 老客先确认档案</a></li>
 <li class="lv3"><a href="#1-3-题目-12-题-含-1-道选填开放题-一屏一题-顺序固定">1.3 题目（12 题，含 1 道选填开放题，一屏一题，顺序固定）</a></li>
 <li class="lv3"><a href="#1-4-答题与汇总">1.4 答题与汇总</a></li>
-<li class="lv3"><a href="#1-5-过渡页与亲友链路">1.5 过渡页与亲友链路</a></li>
+<li class="lv3"><a href="#1-5-loading-页与亲友链路">1.5 loading 页与亲友链路</a></li>
 <li class="lv2"><a href="#2-验收">2. 验收</a></li>
 <li class="lv2"><a href="#3-埋点-汇总见-req-wl-base-01-第-3-3-节">3. 埋点（汇总见 REQ-WL-BASE-01 第 3.3 节）</a></li></ol>
   </nav>
@@ -164,7 +164,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 <li>首页减重卡 <code>快速评估</code> 固定带 <code>?state=new</code>，进本页后全部重填。</li>
 <li>直接打开本页（不带参数，或带 <code>?state=old</code>）是老客：先确认健康档案，再补答剩下的题。</li>
 <li>评估报告 <code>推荐给亲友做评估</code> 分享出来的链接带亲友标记，亲友不用登录即可答题。</li>
-<li>提交后进过渡页，再到体重健康评估报告（<code>weight-management/Weight-health-report/index.html</code>）。本页只做用药适应性判断，不下诊断。页面直接用现有问卷组件，不做额外 UI 开发。</li>
+<li>提交后进 loading 页，再到体重健康评估报告（<code>weight-management/Weight-health-report/index.html</code>）。本页只做用药适应性判断，不下诊断。页面直接用现有问卷组件，不做额外 UI 开发。</li>
 </ul>
 <h3 id="1-2-老客先确认档案">1.2 老客先确认档案</h3>
 <ol>
@@ -246,7 +246,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 <ul>
 <li>第 10 题里 <code>以上都没有</code> 与其他选项互斥；第 6、9 题选 <code>其他</code> 后出现 <code>请补充说明</code> 输入框。</li>
 <li>第 10 题里 <code>多囊卵巢综合征 / 妊娠期糖尿病</code> 只对女性展示，男性看不到这一项。</li>
-<li>第 2、10、11 题是安全筛查题。选到有风险的选项不中断问卷，用户照样答完、进汇总和过渡页；不适合的结论由评估报告给。</li>
+<li>第 2、10、11 题是安全筛查题。选到有风险的选项不中断问卷，用户照样答完、进汇总和 loading 页；不适合的结论由评估报告给。</li>
 <li>提交后按四档口径落到四份报告之一：兜底页、体型管理、体重管理、体重与慢病结合管理。</li>
 </ul>
 <h3 id="1-4-答题与汇总">1.4 答题与汇总</h3>
@@ -256,7 +256,7 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 <li>提交前出汇总页 <code>确认你提交的内容</code>：逐题答案 + BMI 行（标 <code>自动计算</code>，不可改），没填显示 <code>未填写</code>，每行有 <code>修改</code>；单题修改后点 <code>保存并返回</code> 回汇总；汇总页底栏为 <code>返回问卷</code> + <code>确认并提交</code>。</li>
 <li>页脚声明：<code>本页内容基于你填写的问卷生成，为初步评估建议，不构成诊断和处方。</code></li>
 </ul>
-<h3 id="1-5-过渡页与亲友链路">1.5 过渡页与亲友链路</h3>
+<h3 id="1-5-loading-页与亲友链路">1.5 loading 页与亲友链路</h3>
 <ul>
 <li>确认提交后顶栏标题为 <code>生成中</code>，页面只有一张动图 + 一行文案 <code>正在生成你的评估报告...</code>，上下居中；没有白卡、没有步骤列表、没有页脚声明，也没有可点的操作。停留约 3 秒自动进体重健康评估报告。</li>
 <li>亲友链路（带亲友标记）同样显示这一屏；提交时先建临时档案，把答案挂进去再生成报告，进报告页时继续带亲友标记。</li>
@@ -270,8 +270,8 @@ Demo：<a href="https://lipulin222.github.io/health-subscription-demo/weight-man
 <li><input disabled="" type="checkbox"> 单选、多选选完都不自动跳题，点 <code>下一题</code> 才进入下一题；没作答时 <code>下一题</code> 置灰并提示 <code>先选一项，再继续</code></li>
 <li><input disabled="" type="checkbox"> 身高、体重都填了才能进下一题；腰围点 <code>不清楚 / 没有测量过</code> 或填数值才能继续；第 12 题可以不填</li>
 <li><input disabled="" type="checkbox"> 女性第 10 题看得到 <code>多囊卵巢综合征 / 妊娠期糖尿病</code>，男性看不到；安全题选到风险项不中断问卷</li>
-<li><input disabled="" type="checkbox"> 汇总页每行可改、BMI 不可改；过渡页无卡片、无步骤、无操作入口，显示动图 + <code>正在生成你的评估报告...</code>，约 3 秒后自动进体重健康评估报告</li>
-<li><input disabled="" type="checkbox"> 亲友提交后建临时档案，同样进过渡页，报告页带亲友标记</li>
+<li><input disabled="" type="checkbox"> 汇总页每行可改、BMI 不可改；loading 页无卡片、无步骤、无操作入口，显示动图 + <code>正在生成你的评估报告...</code>，约 3 秒后自动进体重健康评估报告</li>
+<li><input disabled="" type="checkbox"> 亲友提交后建临时档案，同样进 loading 页，报告页带亲友标记</li>
 </ul>
 <h2 id="3-埋点-汇总见-req-wl-base-01-第-3-3-节">3. 埋点（汇总见 <code>REQ-WL-BASE-01</code> 第 3.3 节）</h2>
 <table>
