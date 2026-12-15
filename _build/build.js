@@ -362,7 +362,7 @@ const WL_DOCS = [
   {
     md: '减重/REQ-WL-PLAN-01-首诊问卷.md',
     module: 'PLAN', code: 'REQ-WL-PLAN-01', pri: 'P0', status: '待评审',
-    desc: '首诊问卷 11 题：老客先确认档案、汇总可改、安全题不中断问卷、中转页 → 评估报告',
+    desc: '首诊问卷 12 题：老客先确认档案、其余题不预填、汇总可改、安全题不中断问卷、过渡页 → 体重健康评估报告',
     demos: [
       ['首诊评估问卷', 'https://lipulin222.github.io/health-subscription-demo/weight-management/Medication-eligibility-assessment/index.html'],
       ['线上服务页', 'https://lipulin222.github.io/health-subscription-demo/online-service.html'],
@@ -400,6 +400,14 @@ const WL_DOCS = [
     desc: '减重评估报告提示词原文：三档分档、结论头、五个固定模块与用药建议写法',
     demos: [
       ['评估报告样例（14 位样例患者）', 'https://lipulin222.github.io/health-subscription-demo/weight-management/Assessment-report/index.html'],
+    ],
+  },
+  {
+    md: '减重/REQ-WL-PLAN-07-体重健康评估报告.md',
+    module: 'PLAN', code: 'REQ-WL-PLAN-07', pri: 'P0', status: '待评审',
+    desc: '体重健康评估报告：概览卡（BMI 数值与分类）+ 你的健康关注点 / 生活方式建议 / 让健康管理更进一步 + 分享与真人护士答疑',
+    demos: [
+      ['体重健康评估报告（FV-006）', 'https://lipulin222.github.io/health-subscription-demo/1211/weight-management/Weight-health-report/index.html?case=FV-006'],
     ],
   },
   {

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体重健康评估报告 · 需求单</title>
+<style>
+:root{
+  --ink:#1B2733; --ink-2:#48596A; --ink-3:#7A8A99; --line:#E4E9EE; --line-2:#EFF3F6;
+  --bg:#F6F8FA; --card:#FFFFFF; --brand:#0F7C86; --brand-2:#E7F4F5; --warn:#C2761C; --warn-bg:#FDF3E4;
+  --danger:#B4453C; --danger-bg:#FBEDEB;
+  --radius:14px; --shadow:0 1px 2px rgba(16,32,48,.05),0 8px 24px rgba(16,32,48,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);}
+.topbar__in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar__back{font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff;white-space:nowrap}
+.topbar__back:hover{text-decoration:none;border-color:var(--brand);color:var(--brand)}
+.badge{font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;background:var(--brand-2);color:var(--brand);font-weight:600;white-space:nowrap}
+.badge--warn{background:var(--warn-bg);color:var(--warn)}
+.badge--p0{background:var(--danger-bg);color:var(--danger)}
+.topbar__title{font-size:14px;font-weight:600;color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 24px 80px;display:grid;grid-template-columns:258px minmax(0,1fr);gap:34px;align-items:start}
+.toc{position:sticky;top:70px;max-height:calc(100vh - 96px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow)}
+.toc__h{font-size:11px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:5px 8px;border-radius:8px;font-size:13px;color:var(--ink-2);line-height:1.45}
+.toc a:hover{background:var(--line-2);text-decoration:none;color:var(--brand)}
+.toc .lv3 a{padding-left:20px;font-size:12.5px;color:var(--ink-3)}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 40px 46px;box-shadow:var(--shadow);min-width:0}
+.doc h1{font-size:26px;line-height:1.35;margin:0 0 6px;letter-spacing:-.01em}
+.doc .subtitle{color:var(--ink-3);font-size:13px;margin:0 0 22px}
+.doc h2{font-size:19px;margin:44px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);scroll-margin-top:78px}
+.doc h3{font-size:15.5px;margin:26px 0 10px;scroll-margin-top:78px}
+.doc p{margin:10px 0;color:var(--ink-2)}
+.doc strong{color:var(--ink)}
+.doc ul,.doc ol{padding-left:1.35em;color:var(--ink-2)}
+.doc li{margin:5px 0}
+.doc li:has(> input[type=checkbox]){list-style:none;margin-left:-1.35em;display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+.doc input[type=checkbox]{flex:none;width:16px;height:16px;margin:5px 0 0;border-radius:4px;accent-color:var(--brand)}
+.doc code{background:#F1F5F8;border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;font-size:12.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#20465A}
+.doc pre{background:#F7FAFB;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto}
+.doc pre code{background:none;border:0;padding:0;font-size:12.5px;color:var(--ink-2)}
+.doc blockquote{margin:14px 0;padding:10px 16px;background:#FFFBF0;border-left:3px solid #E9C683;border-radius:0 10px 10px 0}
+.doc blockquote p{margin:4px 0;color:#7A5C1E}
+.doc hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
+.doc table{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:13.5px;display:block;overflow-x:auto}
+.doc thead th{background:#F3F7F9;color:var(--ink);font-weight:600;text-align:left;white-space:nowrap}
+.doc th,.doc td{border-bottom:1px solid var(--line-2);padding:9px 12px;vertical-align:top;color:var(--ink-2)}
+.doc tbody tr:last-child td{border-bottom:0}
+.doc tbody tr:hover td{background:#FAFCFD}
+/* 关联需求单 chip */
+.doc a.xref{display:inline-block;padding:1px 8px;margin:1px 0;border-radius:7px;background:var(--brand-2);color:var(--brand);
+  font-weight:600;font-size:12.5px;border:1px solid #CFE7E9;white-space:nowrap}
+.doc a.xref:hover{background:#D6EDEF;text-decoration:none;border-color:var(--brand)}
+.doc .xref--self{display:inline-block;padding:1px 8px;border-radius:7px;background:#F1F5F8;color:var(--ink-3);
+  font-weight:600;font-size:12.5px;border:1px solid var(--line);white-space:nowrap}
+.figs{margin:22px 0 6px;display:grid;gap:18px}
+.figs__h{font-size:12px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin:0}
+.fig{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.fig__shot{max-height:520px;overflow:auto;background:#F1F5F7}
+.fig__shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig figcaption{padding:10px 14px;font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line-2);background:#FBFDFE;display:flex;gap:10px;align-items:baseline}
+.fig figcaption b{color:var(--brand);font-weight:600;flex:none}
+.fig figcaption em{margin-left:auto;font-style:normal;color:var(--ink-3);font-size:11.5px;white-space:nowrap;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.grid .fig__shot{max-height:none;overflow:visible}
+.grid figcaption{display:block;font-size:12px;padding:8px 11px}
+.grid figcaption em{display:none}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(12,22,30,.92);display:flex;align-items:center;justify-content:center;padding:28px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff;cursor:zoom-out}
+.lb__x{position:absolute;top:16px;right:20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);
+  color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lb__x:hover{background:rgba(255,255,255,.26)}
+.lb__tip{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#CBD6DE;font-size:12px}
+/* 索引页 */
+.hero{max-width:1320px;margin:0 auto;padding:38px 24px 6px}
+.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:-.02em}
+.hero p{margin:0 0 8px;color:var(--ink-2);max-width:900px}
+.stats{display:flex;gap:28px;margin:20px 0 0;flex-wrap:wrap}
+.stat b{display:block;font-size:24px;color:var(--brand);line-height:1.2}
+.stat span{font-size:12.5px;color:var(--ink-3)}
+.callout{max-width:1320px;margin:22px auto 0;padding:0 24px}
+.callout__in{background:linear-gradient(135deg,#FFF7EC,#FDF1E3);border:1px solid #F0D9B4;border-radius:var(--radius);padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.callout__in b{color:#8A5A15}
+.callout__in a{margin-left:auto;font-weight:600}
+.sec{max-width:1320px;margin:0 auto;padding:8px 24px}
+.sec__h{display:flex;align-items:baseline;gap:12px;margin:32px 0 16px}
+.sec__h h2{margin:0;font-size:19px}
+.sec__h span{font-size:12.5px;color:var(--ink-3)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+.rcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease}
+.rcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,32,48,.06),0 14px 32px rgba(16,32,48,.09);text-decoration:none}
+.rcard__cover{height:132px;background:#EFF4F6;overflow:hidden;border-bottom:1px solid var(--line-2);position:relative}
+.rcard__cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.rcard__cover--ph{display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0F7C86,#14A0A8);color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em}
+.rcard__b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rcard__t{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.rcard__d{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.rcard__f{margin-top:auto;padding-top:10px;display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.note{max-width:1320px;margin:32px auto 0;padding:0 24px 70px}
+.note__in{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;color:var(--ink-2);font-size:13px;box-shadow:var(--shadow)}
+.note__in b{color:var(--ink)}
+footer.pg{max-width:1320px;margin:0 auto;padding:0 24px 60px;color:var(--ink-3);font-size:12px}
+@media (max-width:1080px){
+  .wrap{grid-template-columns:1fr;gap:20px;padding-top:20px}
+  .toc{position:static;max-height:none}
+  .doc{padding:26px 20px 34px}
+  .fig__shot{max-height:400px}
+}
+@media print{
+  .topbar,.toc,.lb{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .doc{border:0;box-shadow:none;padding:0}
+  .fig__shot{max-height:none;overflow:visible}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="topbar__back" href="../index.html">← 需求单索引</a>
+    <span class="badge">科学减重（WL）</span>
+    <span class="badge badge--p0">优先级 P0</span>
+    <span class="topbar__title">体重健康评估报告</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="toc">
+    <p class="toc__h">本单目录</p>
+    <ol><li class="lv2"><a href="#1-规则">1. 规则</a></li>
+<li class="lv3"><a href="#1-1-入口与页面框架">1.1 入口与页面框架</a></li>
+<li class="lv3"><a href="#1-2-顶部概览卡">1.2 顶部概览卡</a></li>
+<li class="lv3"><a href="#1-3-三个模块">1.3 三个模块</a></li>
+<li class="lv3"><a href="#1-4-文案规则">1.4 文案规则</a></li>
+<li class="lv3"><a href="#1-5-页脚与吸底按钮">1.5 页脚与吸底按钮</a></li>
+<li class="lv3"><a href="#1-6-demo-评测样本">1.6 Demo 评测样本</a></li>
+<li class="lv2"><a href="#2-验收">2. 验收</a></li></ol>
+  </nav>
+  <main class="doc">
+    <h1>体重健康评估报告</h1>
+    <p class="subtitle">需求单 · 科学减重（WL） · 交付目标：可上线面向用户使用（H5 + 微信小程序）</p>
+    <blockquote>
+<p>编号 <code>REQ-WL-PLAN-07</code> ｜ 项目：科学减重（WL）｜ 模块：方案·评估·随访 ｜ 优先级 P0 ｜ 状态：待评审
+Demo：<a href="https://lipulin222.github.io/health-subscription-demo/1211/weight-management/Weight-health-report/index.html?case=FV-006">体重健康评估报告（FV-006）</a></p>
+</blockquote>
+<hr>
+<h2 id="1-规则">1. 规则</h2>
+<h3 id="1-1-入口与页面框架">1.1 入口与页面框架</h3>
+<ul>
+<li>首诊问卷提交后，经过渡页进本页；线上服务页评估完成卡的报告横幅与 <code>查看更多</code> 聚合页里的报告条目也进本页。亲友带 <code>?guest=1</code> 进入时页面与普通用户一致。</li>
+<li>报告只依据首诊问卷 12 题的答案生成，不使用病历、化验、历史体重等非问卷信息；面向首诊新客，不出现「复诊」。</li>
+<li>页面标题 <code>体重健康评估报告</code>。顶栏左侧返回：有上一页回上一页，没有上一页回首诊问卷（<code>Medication-eligibility-assessment/index.html</code>）；右侧竖向「⋯」在 Demo 里打开切换评测样本浮层。</li>
+<li>从上到下：顶部概览卡 → <code>你的健康关注点</code> → <code>生活方式建议</code> → <code>让健康管理更进一步</code> → 页脚声明 → 吸底按钮。</li>
+</ul>
+<h3 id="1-2-顶部概览卡">1.2 顶部概览卡</h3>
+<p>白色圆角卡片，自上而下：</p>
+<ol>
+<li>第一行：<code>评测样本 FV-006</code>（Demo 样例编号）。</li>
+<li>基本信息，竖线分隔：性别、年龄（如 <code>35 岁</code>）、<code>身高 158 cm</code>、<code>体重 62.6 kg</code>；有腰围时最后追加 <code>腰围 98.5 cm</code>，问卷第 4 题选 <code>不清楚 / 没有测量过</code> 时不显示腰围这一项。</li>
+<li>分隔线下：左侧大字 BMI 数值（保留 1 位小数，品牌青色）；右侧 BMI 分类标签，按中国成人标准：BMI&lt;18.5 <code>偏瘦</code>、18.5≤BMI&lt;24 <code>正常</code>、24≤BMI&lt;28 <code>超重</code>、BMI≥28 <code>肥胖</code>。<code>偏瘦</code>、<code>正常</code> 用青色浅底，<code>超重</code>、<code>肥胖</code> 用橙色浅底。</li>
+<li>分隔线下：综合评价一段，句式以 <code>你的 BMI 为 {BMI}，属于{分类}</code> 开头，点出当前最值得关注的问题，并落到体重对健康的影响。</li>
+</ol>
+<ul>
+<li>BMI 一律按本次身高、体重实时计算（体重 kg ÷ 身高 m 的平方），保留 1 位小数。</li>
+</ul>
+<h3 id="1-3-三个模块">1.3 三个模块</h3>
+<p>模块标题用的都是固定文案，标题左侧带一个小 logo 图标，正文放在白色圆角卡片里：</p>
+<ol>
+<li><strong><code>你的健康关注点</code></strong>：条目按 <code>1</code>、<code>2</code>、<code>3</code> 编号（样例均为 3 条），每条为青色加粗小标题 + 一段说明，条目之间用分隔线隔开。</li>
+<li><strong><code>生活方式建议</code></strong>：固定三段，顺序为 <code>饮食</code>、<code>运动</code>、<code>其他</code>，每段为青色加粗小标题 + 一段说明，段间用分隔线隔开。</li>
+<li><strong><code>让健康管理更进一步</code></strong>：<ul>
+<li>首段固定文案：<code>不良的生活方式（暴饮暴食、缺乏运动、作息不佳）导致体重增加，进而引起血压、血糖、血脂等指标异常。异常指标持续发展，最终演变为高血压、糖尿病等不可逆的慢性疾病。</code></li>
+<li>固定影响链：横向四列，依次为图标 + 标题 <code>生活方式</code>、<code>体重增加</code>、<code>指标异常</code>、<code>慢性疾病</code>；相邻两列之间是箭头和连接词，依次为 <code>影响</code>、<code>导致</code>、<code>发展</code>。</li>
+<li>个性化建议：以 <code>你当前……</code> 开头的一段话，不分段，依次讲当下最值得关注或需要进一步了解的健康问题、健康体重对用户的价值、是否需要更专业的个性化评估，最后自然接到卓正服务介绍句。</li>
+<li>套餐服务介绍：固定引言 <code>卓正于2026年2月推出体重健康管理服务，已经帮助近万名患者解决体重困扰，培养更健康的生活方式。</code>，末尾青色链接 <code>查看详情&gt;</code> 进首诊套餐页（<code>../Treatment-package/index.html</code>）；下方 2×2 四宫格，依次为 <code>专业医生的科学诊断</code>、<code>循证充分的正规药物</code>、<code>健康生活方式指导</code>、<code>护士1v1线上服务</code>，每格为插画 + 文字。</li>
+</ul>
+</li>
+</ol>
+<h3 id="1-4-文案规则">1.4 文案规则</h3>
+<ul>
+<li>语气多一些共情与鼓励，像专业医护给的建议；不夸大效果、不承诺减重结果，不使用强迫购买或制造焦虑的说法，不出现负面评价。</li>
+<li>用「饮食、吃饭」这类日常说法，不写「进食」；不用「把……稳住」「走得稳」这类说法，也不用「卡点」「硬扛」「调顺」这类含糊或口头化的说法。</li>
+<li>不写「你填了」「你选的」「问卷里写到」，不写「不承诺具体减重结果」。</li>
+<li>字数：顶部综合评价 80～140 字，不用分号，句子完整、不重复主语；<code>你的健康关注点</code> 每条 60～100 字；<code>生活方式建议</code> 每条 80～150 字；<code>让健康管理更进一步</code> 的个性化建议 60～100 字。</li>
+<li>腰围未知时不推断腹型肥胖；不编造概率、评分、诊断或检查结果。</li>
+<li>非主动体重下降（如体重有所下降）优先建议先做医学评估，而不是直接减重。</li>
+<li>固定影响链、套餐服务介绍和页脚声明由页面组装，不写进生成文案。</li>
+</ul>
+<h3 id="1-5-页脚与吸底按钮">1.5 页脚与吸底按钮</h3>
+<ul>
+<li>页脚固定声明（小号灰字）：<code>本报告基于问卷信息生成，为初步评估与健康教育用途，不构成诊断和处方；具体诊疗方案以医生面诊为准。</code></li>
+<li>吸底两个按钮：左 <code>邀请亲友评估</code>（白底青边），右 <code>真人护士答疑</code>（青底白字）。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>点击后去哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>邀请亲友评估</code></td>
+<td>优先调系统分享，分享标题 <code>邀请你完成健康体重管理评估</code>、文案 <code>10个小问题，快速了解自己是否需要进行体重管理</code>、链接为首诊问卷 <code>?state=new</code>（当前带亲友标记时继续带 <code>guest=1</code>）；系统不支持时复制同样内容并提示 <code>评估链接已复制，发给亲友即可开始评估</code>；复制失败提示 <code>复制失败，请长按地址栏复制</code>；浏览器不支持分享提示 <code>当前浏览器不支持分享</code></td>
+</tr>
+<tr>
+<td><code>真人护士答疑</code></td>
+<td>真人护士答疑页 <code>../Weight-loss-assistant/index.html?entry=8&amp;age={年龄}&amp;gender={性别}</code>，带入当前评测人的年龄与性别</td>
+</tr>
+<tr>
+<td>顶栏返回</td>
+<td>有上一页回上一页；没有上一页回首诊问卷</td>
+</tr>
+<tr>
+<td>顶栏竖向「⋯」</td>
+<td>Demo 打开 <code>切换评测样本</code> 浮层（见 1.6）</td>
+</tr>
+</tbody></table>
+<h3 id="1-6-demo-评测样本">1.6 Demo 评测样本</h3>
+<ul>
+<li>Demo 用 12 份固定样例（编号 <code>FV-005</code>～<code>FV-019</code>，编号不连续），默认显示第一份 <code>FV-005</code>；地址带 <code>?case=FV-006</code> 直接打开对应样例；编号不存在时回落显示第一份。</li>
+<li><code>切换评测样本</code> 浮层：标题 <code>切换评测样本</code>，副标题 <code>数据来自 2026-12-07 首诊样例集</code>；列表每项显示样本编号、<code>性别 · 年龄 岁 · BMI x.x</code> 和 BMI 分类，当前样本编号用青色标出；点选后关闭浮层并切换报告，地址同步更新为 <code>?case=编号</code>；点遮罩、右上角关闭按钮或按 Esc 关闭。</li>
+<li>样例数据未加载时页面显示 <code>样本数据未加载，请刷新页面重试。</code></li>
+</ul>
+<h2 id="2-验收">2. 验收</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 顶栏标题 <code>体重健康评估报告</code>；返回优先回上一页，没有上一页回首诊问卷</li>
+<li><input disabled="" type="checkbox"> 顶部概览卡显示评测样本编号、性别、年龄、身高、体重；有腰围显示腰围，腰围选 <code>不清楚 / 没有测量过</code> 时不显示腰围</li>
+<li><input disabled="" type="checkbox"> BMI 按身高体重计算并保留 1 位小数；分类边界按 18.5 / 24 / 28，<code>偏瘦</code>、<code>正常</code> 青色，<code>超重</code>、<code>肥胖</code> 橙色</li>
+<li><input disabled="" type="checkbox"> 综合评价与 BMI 分类一致，以 <code>你的 BMI 为 {BMI}，属于{分类}</code> 开头</li>
+<li><input disabled="" type="checkbox"> 三个模块标题、顺序与单内一致；关注点按 1/2/3 编号；生活方式建议固定 <code>饮食</code>、<code>运动</code>、<code>其他</code> 三段</li>
+<li><input disabled="" type="checkbox"> <code>让健康管理更进一步</code> 首段固定文案、影响链四列与 <code>影响</code>/<code>导致</code>/<code>发展</code> 连接词、套餐服务介绍引言与四宫格文案逐字一致；<code>查看详情&gt;</code> 进首诊套餐页</li>
+<li><input disabled="" type="checkbox"> 页脚声明确认原文一致</li>
+<li><input disabled="" type="checkbox"> 底部按钮左 <code>邀请亲友评估</code>、右 <code>真人护士答疑</code>；分享与复制提示文案、真人护士答疑入口参数与单内一致</li>
+<li><input disabled="" type="checkbox"> 文案符合 1.4：不出现「复诊」「进食」「你填了」等字样；字数达标；个性化建议以 <code>你当前</code> 开头且不分段；腰围未知不推断腹型肥胖；体重下降时不直接建议减重</li>
+<li><input disabled="" type="checkbox"> Demo：12 份样例可切换，<code>?case=FV-006</code> 直达，编号不存在时回落第一份，切换后地址更新；<code>?guest=1</code> 时分享链接继续带亲友标记</li>
+</ul>
+
+  </main>
+</div>
+<div class="lb" id="lb" hidden><button class="lb__x" aria-label="关闭">×</button><img id="lbImg" alt=""><p class="lb__tip">原图 · 点击图片或按 Esc 关闭</p></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+  if(!lb) return;
+  function close(){lb.hidden=true;lbImg.src='';document.body.style.overflow='';}
+  document.addEventListener('click',function(e){
+    var img=e.target.closest && e.target.closest('.fig__shot img');
+    if(img){lbImg.src=img.src;lb.hidden=false;document.body.style.overflow='hidden';return;}
+    if(e.target===lb||e.target===lbImg||(e.target.classList&&e.target.classList.contains('lb__x'))) close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden) close();});
+})();
+</script>
+</body>
+</html>
